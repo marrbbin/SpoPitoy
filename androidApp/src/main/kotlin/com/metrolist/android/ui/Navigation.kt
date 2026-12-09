@@ -7,6 +7,7 @@ import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
@@ -186,6 +187,8 @@ fun MetrolistNavigationScaffold(
             Modifier
         }
 
+    val barContainerColor = if (containerColor == Color.Black) Color.Black else MaterialTheme.colorScheme.surfaceContainer
+
     AdaptiveNavigationScaffold(
         layout = adaptiveLayout,
         items = items,
@@ -210,8 +213,8 @@ fun MetrolistNavigationScaffold(
         navigationSuiteType = navigationSuiteType,
         navigationSuiteColors =
             NavigationSuiteDefaults.colors(
-                navigationBarContainerColor = Color.Transparent,
-                navigationRailContainerColor = Color.Transparent,
+                navigationBarContainerColor = barContainerColor,
+                navigationRailContainerColor = barContainerColor,
             ),
         containerColor = Color.Transparent,
         isSidebarExpanded = false,

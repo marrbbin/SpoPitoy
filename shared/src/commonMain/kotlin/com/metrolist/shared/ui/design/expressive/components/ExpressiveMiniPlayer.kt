@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
@@ -135,9 +136,9 @@ fun ExpressiveMiniPlayer(
     val buttons = settings.expressiveMiniPlayerButtons
     val haptics = rememberMetrolistHaptics()
     val scheme = MaterialTheme.colorScheme
-    val containerColor = scheme.primaryContainer
-    val onContainer = scheme.onPrimaryContainer
-    val artworkShape = if (settings.expressiveMiniPlayerCookieArtwork) currentSongArtworkShape() else CircleShape
+    val containerColor = scheme.surfaceContainerHigh
+    val onContainer = scheme.onSurface
+    val artworkShape = if (settings.expressiveMiniPlayerCookieArtwork) currentSongArtworkShape() else RoundedCornerShape(10.dp)
     val marquee = rememberTrackMarquee(song.id, active, 3_000L)
     val layoutDirection = LocalLayoutDirection.current
     val scope = rememberCoroutineScope()
@@ -278,8 +279,8 @@ fun ExpressiveMiniPlayer(
                         WavyCircularProgressIndicator(
                             progress = progress,
                             modifier = Modifier.requiredSize(ExpressiveMiniPlayerProgressRingSize),
-                            color = onContainer,
-                            trackColor = onContainer.copy(alpha = 0.25f),
+                            color = scheme.primary,
+                            trackColor = onContainer.copy(alpha = 0.2f),
                             animate = active && isPlaying && !isLoading,
                         )
                     }
@@ -303,7 +304,7 @@ fun ExpressiveMiniPlayer(
                     Text(
                         text = song.artists.joinToString { it.displayName },
                         style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, letterSpacing = 0.sp),
-                        color = onContainer.copy(alpha = 0.7f),
+                        color = scheme.onSurfaceVariant,
                         maxLines = 1,
                         softWrap = false,
                         overflow = TextOverflow.Ellipsis,
@@ -323,8 +324,8 @@ fun ExpressiveMiniPlayer(
                                     ExpressiveMiniButton(
                                         icon = MetrolistIcons.Rounded.SkipPrevious,
                                         description = stringResource(Res.string.previous),
-                                        background = scheme.onPrimary,
-                                        tint = scheme.primary,
+                                        background = scheme.surfaceContainerHighest,
+                                        tint = onContainer,
                                         enabled = canSkipPrevious,
                                         onClick = onSkipPrevious,
                                     )
@@ -347,8 +348,8 @@ fun ExpressiveMiniPlayer(
                                     ExpressiveMiniButton(
                                         icon = MetrolistIcons.Rounded.SkipNext,
                                         description = stringResource(Res.string.next),
-                                        background = scheme.onPrimary,
-                                        tint = scheme.primary,
+                                        background = scheme.surfaceContainerHighest,
+                                        tint = onContainer,
                                         enabled = canSkipNext,
                                         onClick = onSkipNext,
                                     )
@@ -358,8 +359,8 @@ fun ExpressiveMiniPlayer(
                                     ExpressiveMiniButton(
                                         icon = MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd,
                                         description = stringResource(Res.string.add_to_playlist),
-                                        background = scheme.onPrimary,
-                                        tint = scheme.primary,
+                                        background = scheme.surfaceContainerHighest,
+                                        tint = onContainer,
                                         enabled = onAddToPlaylist != null,
                                         onClick = {
                                             haptics.perform(HapticEvent.PRESS)
@@ -384,8 +385,8 @@ fun ExpressiveMiniPlayer(
                                                     Res.string.mini_player_subscribe_artist
                                                 },
                                             ),
-                                        background = scheme.onPrimary,
-                                        tint = scheme.primary,
+                                        background = scheme.surfaceContainerHighest,
+                                        tint = if (isArtistSubscribed) scheme.primary else onContainer,
                                         enabled = onSubscribeToggle != null,
                                         onClick = {
                                             haptics.toggle(!isArtistSubscribed)
@@ -401,8 +402,8 @@ fun ExpressiveMiniPlayer(
                                             stringResource(
                                                 if (isLiked) Res.string.remove_from_favorites else Res.string.add_to_favorites,
                                             ),
-                                        background = scheme.onPrimary,
-                                        tint = if (isLiked) scheme.error else scheme.primary,
+                                        background = scheme.surfaceContainerHighest,
+                                        tint = if (isLiked) scheme.primary else onContainer,
                                         enabled = onLike != null,
                                         onClick = {
                                             haptics.toggle(!isLiked)

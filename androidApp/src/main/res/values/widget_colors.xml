@@ -5,10 +5,10 @@
     <color name="widget_surface_highest">#E6E0E9</color>
     <color name="widget_on_surface">#1D1B20</color>
     <color name="widget_on_surface_variant">#49454F</color>
-    <color name="widget_primary">#6750A4</color>
-    <color name="widget_on_primary">#FFFFFF</color>
-    <color name="widget_primary_container">#EADDFF</color>
-    <color name="widget_on_primary_container">#21005D</color>
+    <color name="widget_primary">#1DB954</color>
+    <color name="widget_on_primary">#000000</color>
+    <color name="widget_primary_container">#C8F7D6</color>
+    <color name="widget_on_primary_container">#062912</color>
     <color name="widget_secondary_container">#E8DEF8</color>
     <color name="widget_on_secondary_container">#1D192B</color>
     <color name="widget_tertiary">#7D5260</color>

@@ -662,7 +662,7 @@ internal fun MiniPlayerCard(
                 }
         }
     }
-    val backgroundColor = if (useSolidBlackMiniPlayer) Color.Black else MaterialTheme.colorScheme.surfaceContainer
+    val backgroundColor = if (useSolidBlackMiniPlayer) Color.Black else MaterialTheme.colorScheme.surfaceContainerHigh
     val contentColor =
         if (useSolidBlackMiniPlayer || useGradientMiniPlayer || useBlurMiniPlayer) Color.White else MaterialTheme.colorScheme.onSurface
     val secondaryContentColor = contentColor.copy(alpha = 0.7f)
@@ -1239,6 +1239,11 @@ private fun VintageMiniPlayerContent(
 
         IconButton(
             onClick = onTogglePlayPause,
+            colors =
+                IconButtonDefaults.iconButtonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                ),
             modifier = Modifier.testTag("mini_player_play").tvFocusHighlight(CircleShape, scale = 1f),
             shapes = IconButtonDefaults.shapes(),
         ) {
@@ -1246,7 +1251,7 @@ private fun VintageMiniPlayerContent(
                 val loadingText = stringResource(Res.string.loading)
                 LoadingIndicator(
                     modifier = Modifier.size(32.dp).semantics { contentDescription = loadingText },
-                    color = contentColor,
+                    color = MaterialTheme.colorScheme.onPrimary,
                 )
             } else {
                 Icon(
@@ -1266,8 +1271,7 @@ private fun VintageMiniPlayerContent(
                                 else -> Res.string.play
                             },
                         ),
-                    modifier = Modifier.size(28.dp),
-                    tint = contentColor,
+                    modifier = Modifier.size(26.dp),
                 )
             }
         }

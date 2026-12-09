@@ -99,6 +99,8 @@ import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.navigationPopupSource
+import com.metrolist.shared.ui.theme.SpotifyGreen
+import com.metrolist.shared.ui.theme.SpotifyGreenHighlight
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -452,6 +454,8 @@ fun PlayerPrimaryControls(
                     containerColor =
                         if (usesAdaptiveMonochromePlayerControls()) {
                             playerAccentContainerColor()
+                        } else if (isPlayPausePressed && centerButtonContainerColor == SpotifyGreen) {
+                            SpotifyGreenHighlight
                         } else {
                             centerButtonContainerColor
                         },

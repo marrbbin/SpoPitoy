@@ -40,7 +40,7 @@ import com.metrolist.shared.utils.artworkColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-val DefaultThemeColor = Color(0xFF6750A4)
+val DefaultThemeColor = SpotifyGreen
 
 val LocalPlayerDarkThemeColorScheme = staticCompositionLocalOf<ColorScheme?> { null }
 
@@ -143,6 +143,9 @@ fun themeColorScheme(
     seedFromArtwork: Boolean = false,
 ): ColorScheme {
     val seed = if (seedColor.isOpaqueAndFinite()) seedColor else seedColor.copy(alpha = 1f).takeIf { it.isOpaqueAndFinite() }
+    if ((seed == null || seed == DefaultThemeColor) && !seedFromArtwork && paletteStyle == ThemePaletteStyle.DYNAMIC) {
+        return if (isDark) SpotifyDarkColorScheme else SpotifyLightColorScheme
+    }
     val contrast = contrastLevel.takeIf { it.isFinite() }?.coerceIn(0.0, 1.0) ?: 0.0
     val style = resolvePaletteStyle(paletteStyle, seed ?: DefaultThemeColor, seedFromArtwork)
     val scheme = generatedColorScheme(seed ?: DefaultThemeColor, isDark, style, contrast)

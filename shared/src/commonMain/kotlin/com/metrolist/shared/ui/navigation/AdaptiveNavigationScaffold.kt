@@ -336,10 +336,17 @@ fun <T> AdaptiveNavigationScaffold(
                         Icon(
                             imageVector = if (isSelected) item.selectedIcon else item.icon,
                             contentDescription = null,
+                            tint = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 },
-                label = { Text(item.label, fontFamily = MaterialTheme.typography.labelLarge.fontFamily) },
+                label = {
+                    Text(
+                        item.label,
+                        fontFamily = MaterialTheme.typography.labelLarge.fontFamily,
+                        color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                },
                 modifier = itemModifier(item.key),
                 navigationSuiteType = navigationSuiteType,
             )
@@ -640,9 +647,9 @@ private fun <T> DesktopWideNavigationRail(
                                             iconPosition = NavigationItemIconPosition.Top,
                                             colors =
                                                 WideNavigationRailItemDefaults.colors(
-                                                    selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                                                    selectedTextColorTopIconPosition = MaterialTheme.colorScheme.onSurface,
-                                                    selectedTextColorStartIconPosition = MaterialTheme.colorScheme.onSecondaryContainer,
+                                                    selectedIconColor = MaterialTheme.colorScheme.primary,
+                                                    selectedTextColorTopIconPosition = MaterialTheme.colorScheme.primary,
+                                                    selectedTextColorStartIconPosition = MaterialTheme.colorScheme.primary,
                                                     selectedIndicatorColor = MaterialTheme.colorScheme.secondaryContainer,
                                                     unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                                     unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -712,13 +719,14 @@ private fun <T> SlimNavigationBarContent(
     itemModifier: @Composable (T) -> Modifier,
     isCompact: Boolean,
 ) {
+    val barColor = if (containerColor == Color.Black) Color.Black else MaterialTheme.colorScheme.surfaceContainer
     ShortNavigationBar(
         modifier =
             Modifier
-                .background(containerColor)
+                .background(barColor)
                 .windowInsetsPadding(ShortNavigationBarDefaults.windowInsets)
                 .height(56.dp),
-        containerColor = containerColor,
+        containerColor = barColor,
         windowInsets = WindowInsets(0),
         arrangement =
             if (isCompact) {
@@ -736,6 +744,7 @@ private fun <T> SlimNavigationBarContent(
                     Icon(
                         imageVector = if (selected) item.selectedIcon else item.icon,
                         contentDescription = item.label,
+                        tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 },
                 label = null,
